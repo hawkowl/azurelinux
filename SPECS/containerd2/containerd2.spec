@@ -5,7 +5,7 @@
 Summary: Industry-standard container runtime
 Name: %{upstream_name}2
 Version: 2.0.0
-Release: 14%{?dist}
+Release: 15%{?dist}
 License: ASL 2.0
 Group: Tools/Container
 URL: https://www.containerd.io
@@ -30,7 +30,7 @@ BuildRequires: go-md2man
 BuildRequires: make
 BuildRequires: systemd-rpm-macros
 
-Requires: runc >= 1.2.2
+Requires: runc >= 1.3.0
 
 # This package replaces the old name of containerd
 Provides: containerd = %{version}-%{release}
@@ -98,6 +98,9 @@ fi
 %dir /opt/containerd/lib
 
 %changelog
+* Wed 29 2025 Nan Liu <liunan@microsoft.com> - 2.0.0-15
+- Set requires runc >= 1.3.0
+
 * Sun Aug 31 2025 Andrew Phelps <anphel@microsoft.com> - 2.0.0-14
 - Set BR for golang to < 1.25
 
